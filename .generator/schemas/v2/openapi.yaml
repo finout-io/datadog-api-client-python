@@ -12983,7 +12983,7 @@ components:
       x-enum-varnames:
       - CREATE_RULESET
     CreateTableRequest:
-      description: The definition of `CreateTableRequest` object.
+      description: The definition of the reference table request object.
       example:
         data:
           attributes:
@@ -13013,12 +13013,12 @@ components:
           $ref: '#/components/schemas/CreateTableRequestData'
       type: object
     CreateTableRequestData:
-      description: The definition of `CreateTableRequestData` object.
+      description: The definition of the reference table request data object.
       properties:
         attributes:
           $ref: '#/components/schemas/CreateTableRequestDataAttributes'
         id:
-          description: The ID of the reference table.
+          description: Unique identifier for the reference table.
           type: string
         type:
           $ref: '#/components/schemas/CreateTableRequestDataType'
@@ -13026,10 +13026,11 @@ components:
       - type
       type: object
     CreateTableRequestDataAttributes:
-      description: The definition of `CreateTableRequestDataAttributes` object.
+      description: The definition of the reference table attributes object.
       properties:
         description:
-          description: The description of the reference table.
+          description: Optional text describing the purpose or contents of this reference
+            table.
           type: string
         file_metadata:
           $ref: '#/components/schemas/CreateTableRequestDataAttributesFileMetadata'
@@ -13039,10 +13040,13 @@ components:
           $ref: '#/components/schemas/ReferenceTableCreateSourceType'
         table_name:
           description: The name of the reference table.
-          example: ''
+          example: table_1
           type: string
         tags:
-          description: The tags of the reference table.
+          description: Tags for organizing and filtering reference tables.
+          example:
+          - tag_1
+          - tag_2
           items:
             type: string
           type: array
@@ -13052,8 +13056,7 @@ components:
       - source
       type: object
     CreateTableRequestDataAttributesFileMetadata:
-      description: The definition of `CreateTableRequestDataAttributesFileMetadata`
-        object.
+      description: The definition of the file metadata object.
       oneOf:
       - $ref: '#/components/schemas/CreateTableRequestDataAttributesFileMetadataCloudStorage'
       - $ref: '#/components/schemas/CreateTableRequestDataAttributesFileMetadataLocalFile'
@@ -13079,15 +13082,14 @@ components:
       properties:
         upload_id:
           description: The upload ID.
-          example: ''
+          example: 00000000-0000-0000-0000-000000000000
           type: string
       required:
       - upload_id
       title: LocalFileMetadataV2
       type: object
     CreateTableRequestDataAttributesFileMetadataOneOfAccessDetails:
-      description: The definition of `CreateTableRequestDataAttributesFileMetadataOneOfAccessDetails`
-        object.
+      description: The definition of the access details object.
       properties:
         aws_detail:
           $ref: '#/components/schemas/CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsAwsDetail'
@@ -13097,15 +13099,14 @@ components:
           $ref: '#/components/schemas/CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail'
       type: object
     CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsAwsDetail:
-      description: The definition of `CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsAwsDetail`
-        object.
+      description: The definition of the AWS access details object.
       properties:
         aws_account_id:
           description: The ID of the AWS account.
           example: '123456789000'
           type: string
         aws_bucket_name:
-          description: The name of the Amazon S3 bucket.
+          description: S3 bucket containing the CSV file.
           example: example-data-bucket
           type: string
         file_path:
@@ -13120,19 +13121,18 @@ components:
       x-oneOf-parent:
       - AwsDetail
     CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail:
-      description: The definition of `CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail`
-        object.
+      description: The definition of the Azure access details object.
       properties:
         azure_client_id:
           description: The Azure client ID.
           example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
           type: string
         azure_container_name:
-          description: The name of the Azure container.
+          description: Azure Blob Storage container containing the CSV file.
           example: reference-data
           type: string
         azure_storage_account_name:
-          description: The name of the Azure storage account.
+          description: Azure storage account where the container is located.
           example: examplestorageaccount
           type: string
         azure_tenant_id:
@@ -13154,8 +13154,7 @@ components:
       x-oneOf-parent:
       - AzureDetail
     CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail:
-      description: The definition of `CreateTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail`
-        object.
+      description: The definition of the GCP access details object.
       properties:
         file_path:
           description: The relative file path from the GCS bucket root to the CSV
@@ -13163,7 +13162,7 @@ components:
           example: data/reference_tables/users.csv
           type: string
         gcp_bucket_name:
-          description: The name of the GCP bucket.
+          description: GCP bucket containing the CSV file.
           example: example-data-bucket
           type: string
         gcp_project_id:
@@ -13171,7 +13170,7 @@ components:
           example: example-gcp-project-12345
           type: string
         gcp_service_account_email:
-          description: The email of the GCP service account.
+          description: Service account email with read permissions for the GCS bucket.
           example: example-service@example-gcp-project-12345.iam.gserviceaccount.com
           type: string
       required:
@@ -13183,10 +13182,10 @@ components:
       x-oneOf-parent:
       - GcpDetail
     CreateTableRequestDataAttributesSchema:
-      description: The definition of `CreateTableRequestDataAttributesSchema` object.
+      description: The definition of the schema object.
       properties:
         fields:
-          description: The `schema` `fields`.
+          description: The schema fields.
           items:
             $ref: '#/components/schemas/CreateTableRequestDataAttributesSchemaFieldsItems'
           type: array
@@ -13195,7 +13194,7 @@ components:
             Only one primary key is supported, and it is used as an ID to retrieve
             rows.
           example:
-          - ''
+          - field_1
           items:
             type: string
           type: array
@@ -13204,12 +13203,11 @@ components:
       - primary_keys
       type: object
     CreateTableRequestDataAttributesSchemaFieldsItems:
-      description: The definition of `CreateTableRequestDataAttributesSchemaFieldsItems`
-        object.
+      description: The definition of a schema field object.
       properties:
         name:
           description: The field name.
-          example: ''
+          example: field_1
           type: string
         type:
           $ref: '#/components/schemas/ReferenceTableSchemaFieldType'
@@ -13227,18 +13225,19 @@ components:
       x-enum-varnames:
       - REFERENCE_TABLE
     CreateUploadRequest:
-      description: The definition of `CreateUploadRequest` object.
+      description: The definition of the upload request object.
       properties:
         data:
           $ref: '#/components/schemas/CreateUploadRequestData'
       type: object
     CreateUploadRequestData:
-      description: The definition of `CreateUploadRequestData` object.
+      description: The definition of the upload request data object.
       properties:
         attributes:
           $ref: '#/components/schemas/CreateUploadRequestDataAttributes'
         id:
-          description: The ID of the upload.
+          description: Unique identifier for this upload. Use this ID when creating
+            the reference table.
           type: string
         type:
           $ref: '#/components/schemas/CreateUploadRequestDataType'
@@ -13246,31 +13245,31 @@ components:
       - type
       type: object
     CreateUploadRequestDataAttributes:
-      description: The definition of `CreateUploadRequestDataAttributes` object.
+      description: The definition of the upload attributes object.
       properties:
         headers:
-          description: The headers of the file to upload.
+          description: The CSV file headers that define the schema fields, provided
+            in the same order as the columns in the uploaded file.
           example:
-          - ''
+          - field_1
+          - field_2
           items:
             type: string
           type: array
         part_count:
-          description: The number of parts in the upload.
+          description: Number of parts to split the file into for multipart upload.
           example: 3
           format: int32
           maximum: 20
           type: integer
         part_size:
-          description: The size of each part in the upload in bytes. For multipart
-            uploads (part_count > 1), all parts except the last one must be at least
-            5,000,000 bytes. For single-part uploads (part_count = 1), any size is
-            allowed.
+          description: The size of each part in the upload in bytes. All parts except
+            the last one must be at least 5,000,000 bytes.
           example: 10000000
           format: int64
           type: integer
         table_name:
-          description: The name of the reference table.
+          description: Name of the table to associate with this upload.
           example: ''
           type: string
       required:
@@ -13289,18 +13288,19 @@ components:
       x-enum-varnames:
       - UPLOAD
     CreateUploadResponse:
-      description: The definition of `CreateUploadResponse` object.
+      description: The definition of the upload response object.
       properties:
         data:
           $ref: '#/components/schemas/CreateUploadResponseData'
       type: object
     CreateUploadResponseData:
-      description: The definition of `CreateUploadResponseData` object.
+      description: The definition of the upload response data object.
       properties:
         attributes:
           $ref: '#/components/schemas/CreateUploadResponseDataAttributes'
         id:
-          description: The ID of the upload.
+          description: Unique identifier for this upload. Use this ID when creating
+            the reference table.
           type: string
         type:
           $ref: '#/components/schemas/CreateUploadResponseDataType'
@@ -13308,10 +13308,11 @@ components:
       - type
       type: object
     CreateUploadResponseDataAttributes:
-      description: The definition of `CreateUploadResponseDataAttributes` object.
+      description: The definition of the upload response attributes object.
       properties:
         part_urls:
-          description: The URLs of the parts in the upload.
+          description: The pre-signed URLs for uploading parts. These URLs expire
+            after 5 minutes.
           items:
             type: string
           type: array
@@ -37282,7 +37283,7 @@ components:
           $ref: '#/components/schemas/Version'
       type: object
     PatchTableRequest:
-      description: The definition of `PatchTableRequest` object.
+      description: The definition of the patch table request object.
       example:
         data:
           attributes:
@@ -37312,12 +37313,12 @@ components:
           $ref: '#/components/schemas/PatchTableRequestData'
       type: object
     PatchTableRequestData:
-      description: The definition of `PatchTableRequestData` object.
+      description: The definition of the patch table request data object.
       properties:
         attributes:
           $ref: '#/components/schemas/PatchTableRequestDataAttributes'
         id:
-          description: The ID of the reference table.
+          description: Unique identifier for the reference table.
           type: string
         type:
           $ref: '#/components/schemas/PatchTableRequestDataType'
@@ -37325,10 +37326,12 @@ components:
       - type
       type: object
     PatchTableRequestDataAttributes:
-      description: The definition of `PatchTableRequestDataAttributes` object.
+      description: The definition of the reference table attributes object.
       properties:
         description:
-          description: The description of the reference table.
+          description: Optional text describing the purpose or contents of this reference
+            table.
+          example: example description
           type: string
         file_metadata:
           $ref: '#/components/schemas/PatchTableRequestDataAttributesFileMetadata'
@@ -37336,16 +37339,19 @@ components:
           $ref: '#/components/schemas/PatchTableRequestDataAttributesSchema'
         sync_enabled:
           description: Whether this table is synced automatically.
+          example: false
           type: boolean
         tags:
-          description: The tags of the reference table.
+          description: Tags for organizing and filtering reference tables.
+          example:
+          - tag_1
+          - tag_2
           items:
             type: string
           type: array
       type: object
     PatchTableRequestDataAttributesFileMetadata:
-      description: The definition of `PatchTableRequestDataAttributesFileMetadata`
-        object.
+      description: The definition of the file metadata object.
       oneOf:
       - $ref: '#/components/schemas/PatchTableRequestDataAttributesFileMetadataCloudStorage'
       - $ref: '#/components/schemas/PatchTableRequestDataAttributesFileMetadataLocalFile'
@@ -37368,15 +37374,14 @@ components:
       properties:
         upload_id:
           description: The upload ID.
-          example: ''
+          example: 00000000-0000-0000-0000-000000000000
           type: string
       required:
       - upload_id
       title: LocalFileMetadataV2
       type: object
     PatchTableRequestDataAttributesFileMetadataOneOfAccessDetails:
-      description: The definition of `PatchTableRequestDataAttributesFileMetadataOneOfAccessDetails`
-        object.
+      description: The definition of the access details object.
       properties:
         aws_detail:
           $ref: '#/components/schemas/PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAwsDetail'
@@ -37386,15 +37391,14 @@ components:
           $ref: '#/components/schemas/PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail'
       type: object
     PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAwsDetail:
-      description: The definition of `PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAwsDetail`
-        object.
+      description: The definition of the AWS access details object.
       properties:
         aws_account_id:
           description: The ID of the AWS account.
           example: '123456789000'
           type: string
         aws_bucket_name:
-          description: The name of the AWS bucket.
+          description: S3 bucket containing the CSV file.
           example: example-data-bucket
           type: string
         file_path:
@@ -37405,19 +37409,18 @@ components:
       x-oneOf-parent:
       - AwsDetail
     PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail:
-      description: The definition of `PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail`
-        object.
+      description: The definition of the Azure access details object.
       properties:
         azure_client_id:
           description: The Azure client ID.
           example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
           type: string
         azure_container_name:
-          description: The name of the Azure container.
+          description: Azure Blob Storage container containing the CSV file.
           example: reference-data
           type: string
         azure_storage_account_name:
-          description: The name of the Azure storage account.
+          description: Azure storage account where the container is located.
           example: examplestorageaccount
           type: string
         azure_tenant_id:
@@ -37433,8 +37436,7 @@ components:
       x-oneOf-parent:
       - AzureDetail
     PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail:
-      description: The definition of `PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail`
-        object.
+      description: The definition of the GCP access details object.
       properties:
         file_path:
           description: The relative file path from the GCS bucket root to the CSV
@@ -37442,7 +37444,7 @@ components:
           example: data/reference_tables/users.csv
           type: string
         gcp_bucket_name:
-          description: The name of the GCP bucket.
+          description: GCP bucket containing the CSV file.
           example: example-data-bucket
           type: string
         gcp_project_id:
@@ -37450,17 +37452,17 @@ components:
           example: example-gcp-project-12345
           type: string
         gcp_service_account_email:
-          description: The email of the GCP service account.
+          description: Service account email with read permissions for the GCS bucket.
           example: example-service@example-gcp-project-12345.iam.gserviceaccount.com
           type: string
       type: object
       x-oneOf-parent:
       - GcpDetail
     PatchTableRequestDataAttributesSchema:
-      description: The definition of `PatchTableRequestDataAttributesSchema` object.
+      description: The definition of the schema object.
       properties:
         fields:
-          description: The `schema` `fields`.
+          description: The schema fields.
           items:
             $ref: '#/components/schemas/PatchTableRequestDataAttributesSchemaFieldsItems'
           type: array
@@ -37469,7 +37471,7 @@ components:
             Only one primary key is supported, and it is used as an ID to retrieve
             rows.
           example:
-          - ''
+          - field_1
           items:
             type: string
           type: array
@@ -37478,12 +37480,11 @@ components:
       - primary_keys
       type: object
     PatchTableRequestDataAttributesSchemaFieldsItems:
-      description: The definition of `PatchTableRequestDataAttributesSchemaFieldsItems`
-        object.
+      description: The definition of a schema field object.
       properties:
         name:
           description: The field name.
-          example: ''
+          example: field_1
           type: string
         type:
           $ref: '#/components/schemas/ReferenceTableSchemaFieldType'
@@ -49669,7 +49670,7 @@ components:
           type: number
       type: object
     TableResultV2:
-      description: The definition of `TableResultV2` object.
+      description: The definition of a reference table object.
       example:
         data:
           attributes:
@@ -49678,7 +49679,7 @@ components:
             file_metadata:
               access_details: {}
               upload_id: 00000000-0000-0000-0000-000000000000
-            last_updated_by: ''
+            last_updated_by: 00000000-0000-0000-0000-000000000000
             row_count: 5
             schema:
               fields:
@@ -49702,7 +49703,7 @@ components:
           $ref: '#/components/schemas/TableResultV2Data'
       type: object
     TableResultV2Array:
-      description: The definition of `TableResultV2Array` object.
+      description: The definition of the table result array object.
       example:
         data:
         - attributes:
@@ -49774,12 +49775,12 @@ components:
       - data
       type: object
     TableResultV2Data:
-      description: The definition of `TableResultV2Data` object.
+      description: The definition of the table result data object.
       properties:
         attributes:
           $ref: '#/components/schemas/TableResultV2DataAttributes'
         id:
-          description: The ID of the reference table.
+          description: Unique identifier for the reference table.
           type: string
         type:
           $ref: '#/components/schemas/TableResultV2DataType'
@@ -49787,22 +49788,27 @@ components:
       - type
       type: object
     TableResultV2DataAttributes:
-      description: The definition of `TableResultV2DataAttributes` object.
+      description: The definition of the reference table attributes object.
       properties:
         created_by:
           description: UUID of the user who created the reference table.
+          example: 00000000-0000-0000-0000-000000000000
           type: string
         description:
-          description: The description of the reference table.
+          description: Optional text describing the purpose or contents of this reference
+            table.
+          example: example description
           type: string
         file_metadata:
           $ref: '#/components/schemas/TableResultV2DataAttributesFileMetadata'
         last_updated_by:
           description: UUID of the user who last updated the reference table.
+          example: 00000000-0000-0000-0000-000000000000
           type: string
         row_count:
           description: The number of successfully processed rows in the reference
             table.
+          example: 5
           format: int64
           type: integer
         schema:
@@ -49810,23 +49816,30 @@ components:
         source:
           $ref: '#/components/schemas/ReferenceTableSourceType'
         status:
-          description: The status of the reference table.
+          description: The processing status of the table.
+          example: DONE
           type: string
         table_name:
-          description: The name of the reference table.
+          description: Unique name to identify this reference table. Used in enrichment
+            processors and API calls.
+          example: table_1
           type: string
         tags:
-          description: The tags of the reference table.
+          description: Tags for organizing and filtering reference tables.
+          example:
+          - tag_1
+          - tag_2
           items:
             type: string
           type: array
         updated_at:
           description: The timestamp of the last update to the reference table in
             ISO 8601 format.
+          example: '2000-01-01T01:00:00+00:00'
           type: string
       type: object
     TableResultV2DataAttributesFileMetadata:
-      description: The definition of `TableResultV2DataAttributesFileMetadata` object.
+      description: The definition of the file metadata object.
       oneOf:
       - $ref: '#/components/schemas/TableResultV2DataAttributesFileMetadataCloudStorage'
       - $ref: '#/components/schemas/TableResultV2DataAttributesFileMetadataLocalFile'
@@ -49890,8 +49903,7 @@ components:
       title: LocalFileMetadataV2
       type: object
     TableResultV2DataAttributesFileMetadataOneOfAccessDetails:
-      description: The definition of `TableResultV2DataAttributesFileMetadataOneOfAccessDetails`
-        object.
+      description: The definition of the access details object.
       properties:
         aws_detail:
           $ref: '#/components/schemas/TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAwsDetail'
@@ -49901,15 +49913,14 @@ components:
           $ref: '#/components/schemas/TableResultV2DataAttributesFileMetadataOneOfAccessDetailsGcpDetail'
       type: object
     TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAwsDetail:
-      description: The definition of `TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAwsDetail`
-        object.
+      description: The definition of the AWS access details object.
       properties:
         aws_account_id:
           description: The ID of the AWS account.
           example: '123456789000'
           type: string
         aws_bucket_name:
-          description: The name of the AWS bucket.
+          description: S3 bucket containing the CSV file.
           example: example-data-bucket
           type: string
         file_path:
@@ -49920,19 +49931,18 @@ components:
       x-oneOf-parent:
       - AwsDetail
     TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAzureDetail:
-      description: The definition of `TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAzureDetail`
-        object.
+      description: The definition of the Azure access details object.
       properties:
         azure_client_id:
           description: The Azure client ID.
           example: aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb
           type: string
         azure_container_name:
-          description: The name of the Azure container.
+          description: Azure Blob Storage container containing the CSV file.
           example: reference-data
           type: string
         azure_storage_account_name:
-          description: The name of the Azure storage account.
+          description: Azure storage account where the container is located.
           example: examplestorageaccount
           type: string
         azure_tenant_id:
@@ -49948,8 +49958,7 @@ components:
       x-oneOf-parent:
       - AzureDetail
     TableResultV2DataAttributesFileMetadataOneOfAccessDetailsGcpDetail:
-      description: The definition of `TableResultV2DataAttributesFileMetadataOneOfAccessDetailsGcpDetail`
-        object.
+      description: The definition of the GCP access details object.
       properties:
         file_path:
           description: The relative file path from the GCS bucket root to the CSV
@@ -49957,7 +49966,7 @@ components:
           example: data/reference_tables/users.csv
           type: string
         gcp_bucket_name:
-          description: The name of the GCP bucket.
+          description: GCP bucket containing the CSV file.
           example: example-data-bucket
           type: string
         gcp_project_id:
@@ -49965,17 +49974,17 @@ components:
           example: example-gcp-project-12345
           type: string
         gcp_service_account_email:
-          description: The email of the GCP service account.
+          description: Service account email with read permissions for the GCS bucket.
           example: example-service@example-gcp-project-12345.iam.gserviceaccount.com
           type: string
       type: object
       x-oneOf-parent:
       - GcpDetail
     TableResultV2DataAttributesSchema:
-      description: The definition of `TableResultV2DataAttributesSchema` object.
+      description: The definition of the schema object.
       properties:
         fields:
-          description: The `schema` `fields`.
+          description: The schema fields.
           items:
             $ref: '#/components/schemas/TableResultV2DataAttributesSchemaFieldsItems'
           type: array
@@ -49984,7 +49993,7 @@ components:
             Only one primary key is supported, and it is used as an ID to retrieve
             rows.
           example:
-          - ''
+          - field_1
           items:
             type: string
           type: array
@@ -49993,12 +50002,11 @@ components:
       - primary_keys
       type: object
     TableResultV2DataAttributesSchemaFieldsItems:
-      description: The definition of `TableResultV2DataAttributesSchemaFieldsItems`
-        object.
+      description: The definition of a schema field object.
       properties:
         name:
           description: The field name.
-          example: ''
+          example: field_1
           type: string
         type:
           $ref: '#/components/schemas/ReferenceTableSchemaFieldType'
@@ -50016,7 +50024,7 @@ components:
       x-enum-varnames:
       - REFERENCE_TABLE
     TableRowResourceArray:
-      description: The definition of `TableRowResourceArray` object.
+      description: The definition of the table row resource array object.
       properties:
         data:
           description: The rows.
@@ -50027,7 +50035,7 @@ components:
       - data
       type: object
     TableRowResourceData:
-      description: The definition of `TableRowResourceData` object.
+      description: The definition of the table row resource data object.
       properties:
         attributes:
           $ref: '#/components/schemas/TableRowResourceDataAttributes'
@@ -50040,11 +50048,12 @@ components:
       - type
       type: object
     TableRowResourceDataAttributes:
-      description: The definition of `TableRowResourceDataAttributes` object.
+      description: The definition of the row attributes object.
       properties:
         values:
           additionalProperties: {}
-          description: The values of the row.
+          description: Key-value pairs representing the row data, where keys are field
+            names from the schema.
           type: object
       type: object
     TableRowResourceDataType:
@@ -71097,12 +71106,12 @@ paths:
       tags:
       - Reference Tables
     post:
-      description: 'Create a new reference table. You can provide data in two ways:
-        1) Call POST api/v2/reference-tables/upload first to get an upload ID, then
-        PUT chunks of CSV data to each provided URL, and finally call this POST endpoint
-        with the upload_id in file_metadata, OR 2) Provide access_details in file_metadata
-        pointing to a CSV file in cloud storage (Amazon S3, Azure Blob Storage, or
-        GCP Cloud Storage).'
+      description: "Creates a reference table. You can provide data in two ways:\n1)
+        Call POST /api/v2/reference-tables/upload to get an upload ID. Then PUT the
+        CSV data\n   (not the file itself) in chunks to each URL in the request body.
+        Finally, call this\n   POST endpoint with `upload_id` in `file_metadata`.\n2)
+        Provide `access_details` in `file_metadata` pointing to a CSV file in cloud
+        storage."
       operationId: CreateReferenceTable
       requestBody:
         content:

@@ -42,15 +42,15 @@ class PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail(M
         **kwargs,
     ):
         """
-        The definition of ``PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail`` object.
+        The definition of the Azure access details object.
 
         :param azure_client_id: The Azure client ID.
         :type azure_client_id: str, optional
 
-        :param azure_container_name: The name of the Azure container.
+        :param azure_container_name: Azure Blob Storage container containing the CSV file.
         :type azure_container_name: str, optional
 
-        :param azure_storage_account_name: The name of the Azure storage account.
+        :param azure_storage_account_name: Azure storage account where the container is located.
         :type azure_storage_account_name: str, optional
 
         :param azure_tenant_id: The ID of the Azure tenant.

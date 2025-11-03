@@ -46,12 +46,12 @@ class CreateUploadResponseData(ModelNormal):
         **kwargs,
     ):
         """
-        The definition of ``CreateUploadResponseData`` object.
+        The definition of the upload response data object.
 
-        :param attributes: The definition of ``CreateUploadResponseDataAttributes`` object.
+        :param attributes: The definition of the upload response attributes object.
         :type attributes: CreateUploadResponseDataAttributes, optional
 
-        :param id: The ID of the upload.
+        :param id: Unique identifier for this upload. Use this ID when creating the reference table.
         :type id: str, optional
 
         :param type: Upload resource type.

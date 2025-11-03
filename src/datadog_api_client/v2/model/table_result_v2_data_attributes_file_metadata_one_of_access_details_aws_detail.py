@@ -36,12 +36,12 @@ class TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAwsDetail(ModelNo
         **kwargs,
     ):
         """
-        The definition of ``TableResultV2DataAttributesFileMetadataOneOfAccessDetailsAwsDetail`` object.
+        The definition of the AWS access details object.
 
         :param aws_account_id: The ID of the AWS account.
         :type aws_account_id: str, optional
 
-        :param aws_bucket_name: The name of the AWS bucket.
+        :param aws_bucket_name: S3 bucket containing the CSV file.
         :type aws_bucket_name: str, optional
 
         :param file_path: The relative file path from the S3 bucket root to the CSV file.

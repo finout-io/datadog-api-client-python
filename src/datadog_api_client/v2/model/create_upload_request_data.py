@@ -44,12 +44,12 @@ class CreateUploadRequestData(ModelNormal):
         **kwargs,
     ):
         """
-        The definition of ``CreateUploadRequestData`` object.
+        The definition of the upload request data object.
 
-        :param attributes: The definition of ``CreateUploadRequestDataAttributes`` object.
+        :param attributes: The definition of the upload attributes object.
         :type attributes: CreateUploadRequestDataAttributes, optional
 
-        :param id: The ID of the upload.
+        :param id: Unique identifier for this upload. Use this ID when creating the reference table.
         :type id: str, optional
 
         :param type: Upload resource type.

@@ -69,21 +69,21 @@ class PatchTableRequestDataAttributes(ModelNormal):
         **kwargs,
     ):
         """
-        The definition of ``PatchTableRequestDataAttributes`` object.
+        The definition of the reference table attributes object.
 
-        :param description: The description of the reference table.
+        :param description: Optional text describing the purpose or contents of this reference table.
         :type description: str, optional
 
-        :param file_metadata: The definition of ``PatchTableRequestDataAttributesFileMetadata`` object.
+        :param file_metadata: The definition of the file metadata object.
         :type file_metadata: PatchTableRequestDataAttributesFileMetadata, optional
 
-        :param schema: The definition of ``PatchTableRequestDataAttributesSchema`` object.
+        :param schema: The definition of the schema object.
         :type schema: PatchTableRequestDataAttributesSchema, optional
 
         :param sync_enabled: Whether this table is synced automatically.
         :type sync_enabled: bool, optional
 
-        :param tags: The tags of the reference table.
+        :param tags: Tags for organizing and filtering reference tables.
         :type tags: [str], optional
         """
         if description is not unset:

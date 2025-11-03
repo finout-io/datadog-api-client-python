@@ -44,12 +44,12 @@ class CreateTableRequestData(ModelNormal):
         **kwargs,
     ):
         """
-        The definition of ``CreateTableRequestData`` object.
+        The definition of the reference table request data object.
 
-        :param attributes: The definition of ``CreateTableRequestDataAttributes`` object.
+        :param attributes: The definition of the reference table attributes object.
         :type attributes: CreateTableRequestDataAttributes, optional
 
-        :param id: The ID of the reference table.
+        :param id: Unique identifier for the reference table.
         :type id: str, optional
 
         :param type: Reference table resource type.
