@@ -43,6 +43,30 @@ Feature: On-Call
     When the request is sent
     Then the response status is 201 Created
 
+  @generated @skip @team:DataDog/on-call
+  Scenario: Create email notification channel for user returns "Bad Request" response
+    Given new "CreateUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"active": true, "address": "john.doe@datadoghq.com", "alias": "", "blocked": false, "created_at": "2024-04-16T23:38:50.388642Z", "formats": ["html"], "modified_at": "2024-04-16T23:38:50.388642Z"}, "id": "45cd9fe5-dd96-42ad-83de-2242ea9f6efd", "type": "emails"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Create email notification channel for user returns "Created" response
+    Given new "CreateUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"active": true, "address": "john.doe@datadoghq.com", "alias": "", "blocked": false, "created_at": "2024-04-16T23:38:50.388642Z", "formats": ["html"], "modified_at": "2024-04-16T23:38:50.388642Z"}, "id": "45cd9fe5-dd96-42ad-83de-2242ea9f6efd", "type": "emails"}}
+    When the request is sent
+    Then the response status is 201 Created
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Create email notification channel for user returns "Not Found" response
+    Given new "CreateUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"active": true, "address": "john.doe@datadoghq.com", "alias": "", "blocked": false, "created_at": "2024-04-16T23:38:50.388642Z", "formats": ["html"], "modified_at": "2024-04-16T23:38:50.388642Z"}, "id": "45cd9fe5-dd96-42ad-83de-2242ea9f6efd", "type": "emails"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
   @team:DataDog/on-call
   Scenario: Delete On-Call escalation policy returns "No Content" response
     Given new "DeleteOnCallEscalationPolicy" request
@@ -74,6 +98,30 @@ Feature: On-Call
   Scenario: Delete On-Call schedule returns "Not Found" response
     Given new "DeleteOnCallSchedule" request
     And request contains "schedule_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Delete email notification channel returns "Bad Request" response
+    Given new "DeleteUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Delete email notification channel returns "No Content" response
+    Given new "DeleteUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Delete email notification channel returns "Not Found" response
+    Given new "DeleteUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -123,6 +171,30 @@ Feature: On-Call
   Scenario: Get On-Call team routing rules returns "OK" response
     Given new "GetOnCallTeamRoutingRules" request
     And request contains "team_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Get email notification channel returns "Bad Request" response
+    Given new "GetUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Get email notification channel returns "Not Found" response
+    Given new "GetUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Get email notification channel returns "OK" response
+    Given new "GetUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
@@ -241,5 +313,32 @@ Feature: On-Call
     And there is a valid "dd_team" in the system
     And request contains "schedule_id" parameter from "schedule.data.id"
     And body with value {"data": { "id": "{{ schedule.data.id }}", "attributes": {"layers": [{"id": "{{ schedule.data.relationships.layers.data[0].id }}" , "effective_date": "{{ timeISO('now - 10d') }}", "end_date": "{{ timeISO('now + 10d') }}", "interval": {"seconds": 3600}, "members": [{"user": {"id": "{{user.data.id}}"}}], "name": "Layer 1", "restrictions": [{"end_day": "friday", "end_time": "17:00:00", "start_day": "monday", "start_time": "09:00:00"}], "rotation_start": "{{ timeISO('now - 5d') }}"}], "name": "{{ unique }}", "time_zone": "America/New_York"}, "relationships": {"teams": {"data": [{"id": "{{dd_team.data.id}}", "type": "teams"}]}}, "type": "schedules"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Update email notification channel returns "Bad Request" response
+    Given new "UpdateUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"active": true, "address": "john.doe@datadoghq.com", "alias": "", "blocked": false, "created_at": "2024-04-16T23:38:50.388642Z", "formats": ["html"], "modified_at": "2024-04-16T23:38:50.388642Z"}, "id": "45cd9fe5-dd96-42ad-83de-2242ea9f6efd", "type": "emails"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Update email notification channel returns "Not Found" response
+    Given new "UpdateUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"active": true, "address": "john.doe@datadoghq.com", "alias": "", "blocked": false, "created_at": "2024-04-16T23:38:50.388642Z", "formats": ["html"], "modified_at": "2024-04-16T23:38:50.388642Z"}, "id": "45cd9fe5-dd96-42ad-83de-2242ea9f6efd", "type": "emails"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:DataDog/on-call
+  Scenario: Update email notification channel returns "OK" response
+    Given new "UpdateUserEmailNotificationChannel" request
+    And request contains "user_id" parameter from "REPLACE.ME"
+    And request contains "email_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"active": true, "address": "john.doe@datadoghq.com", "alias": "", "blocked": false, "created_at": "2024-04-16T23:38:50.388642Z", "formats": ["html"], "modified_at": "2024-04-16T23:38:50.388642Z"}, "id": "45cd9fe5-dd96-42ad-83de-2242ea9f6efd", "type": "emails"}}
     When the request is sent
     Then the response status is 200 OK

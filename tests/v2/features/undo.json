@@ -2697,6 +2697,41 @@
       "type": "idempotent"
     }
   },
+  "CreateUserEmailNotificationChannel": {
+    "tag": "On-Call",
+    "undo": {
+      "operationId": "DeleteUserEmailNotificationChannel",
+      "parameters": [
+        {
+          "name": "user_id",
+          "source": "<RESPONSE_PATH>"
+        },
+        {
+          "name": "email_id",
+          "source": "<RESPONSE_PATH>"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "DeleteUserEmailNotificationChannel": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetUserEmailNotificationChannel": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "UpdateUserEmailNotificationChannel": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListOrgConfigs": {
     "tag": "Organizations",
     "undo": {
