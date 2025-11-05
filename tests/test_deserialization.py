@@ -1,7 +1,8 @@
 import json
+from datetime import datetime
 
 from datadog_api_client.configuration import Configuration
-from datadog_api_client.model_utils import validate_and_convert_types, model_to_dict
+from datadog_api_client.model_utils import validate_and_convert_types, model_to_dict, deserialize_primitive
 
 from datadog_api_client.model_utils import UnparsedObject
 from datadog_api_client.v1.model.synthetics_api_wait_step import SyntheticsAPIWaitStep
@@ -12,6 +13,12 @@ from datadog_api_client.v2.model.logs_aggregate_response import LogsAggregateRes
 from datadog_api_client.v2.model.logs_archive import LogsArchive
 from datadog_api_client.v2.model.logs_archive_destination import LogsArchiveDestination
 from datadog_api_client.v2.model.user_response import UserResponse
+
+
+def test_deserialize_datetime_with_month_only_defaults_day():
+    result = deserialize_primitive("2025-11", datetime, ["value"])
+    assert result == datetime(2025, 11, 1)
+    assert result.hour == result.minute == result.second == result.microsecond == 0
 
 
 def test_unknown_nested_oneof_in_list():
