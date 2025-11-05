@@ -1039,10 +1039,12 @@ def deserialize_primitive(data, klass, path_to_item):
                 "spec. That allows the value to be any type. "
             )
             if klass == datetime:
-                if len(data) < 8:
+                if isinstance(data, str) and len(data) < 7:
                     raise ValueError("This is not a datetime")
                 # The string should be in iso8601 datetime format.
-                parsed_datetime = parse(data)
+                # Since len(data) >=7, we safely assume we have year and month (yyyy-mm) hence, we can
+                # know only day=1 will be taken in that case.
+                parsed_datetime = parse(data, default=datetime(year=1, month=1, day=1))
                 date_only = (
                     parsed_datetime.hour == parsed_datetime.minute == parsed_datetime.second == 0
                     and parsed_datetime.tzinfo is None

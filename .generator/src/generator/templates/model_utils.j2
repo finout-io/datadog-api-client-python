@@ -448,8 +448,10 @@ class ModelComposed(OpenApiModel):
         self._composed_instances = composed_info[0]
         self._var_name_to_model_instances = composed_info[1]
         self._additional_properties_model_instances = composed_info[2]
-        self._unparsed = any(isinstance(composed_instance, UnparsedObject)
-                             for composed_instance in self._composed_instances)
+        self._unparsed = any(
+            isinstance(composed_instance, UnparsedObject)
+            for composed_instance in self._composed_instances
+        )
 
     def __setitem__(self, name, value):
         """Set the value of an attribute using square-bracket notation: `instance[attr] = val`."""
@@ -1025,10 +1027,12 @@ def deserialize_primitive(data, klass, path_to_item):
                 "spec. That allows the value to be any type. "
             )
             if klass == datetime:
-                if len(data) < 8:
+                if isinstance(data, str) and len(data) < 7:
                     raise ValueError("This is not a datetime")
                 # The string should be in iso8601 datetime format.
-                parsed_datetime = parse(data)
+                # Since len(data) >=7, we safely assume we have year and month (yyyy-mm) hence, we can
+                # know only day=1 will be taken in that case.
+                parsed_datetime = parse(data, default=datetime(year=1, month=1, day=1))
                 date_only = (
                     parsed_datetime.hour == parsed_datetime.minute == parsed_datetime.second == 0
                     and parsed_datetime.tzinfo is None
@@ -1052,7 +1056,7 @@ def deserialize_primitive(data, klass, path_to_item):
                 if str(converted_value) != data:
                     # '7' -> 7.0 -> '7.0' != '7'
                     raise ValueError("This is not a float")
-            else: 
+            else:
                 converted_value = klass(data)
             return converted_value
     except (OverflowError, ValueError) as ex:

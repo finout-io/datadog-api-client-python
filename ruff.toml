@@ -1,1 +1,5 @@
 line-length = 120
+
+[per-file-ignores]
+"src/datadog_api_client/*/model/*.py" = ["E741"]
+"tests/conftest.py" = ["E402", "F811"]
