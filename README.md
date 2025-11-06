@@ -1,3 +1,11 @@
+# Finout Fork Notes
+
+We forked this repository to fix the parsing of the field month, for `client.get_monthly_usage_attribution()`
+which started appearing as YYYY-MM instead of the normal datetime (date + time) causing immediate failure.
+It patches the bug https://github.com/DataDog/datadog-api-client-python/issues/2933 by translating
+YYYY-MM into YYYY-MM-01T00:00:00+00:00 before parsing it as a datetime.
+
+
 # datadog-api-client-python
 
 This repository contains a Python API client for the [Datadog API](https://docs.datadoghq.com/api/).
